@@ -17,6 +17,8 @@ RUN apt-get update && \
     apt-get install -y --only-upgrade login passwd && \
     rm -rf /var/lib/apt/lists/*
 
+COPY mydatabase.db /usr/local/tomcat/mydatabase.db
+
 WORKDIR /usr/local/tomcat/webapps/
 
 COPY --from=builder /usr/src/app/target/*.war /usr/local/tomcat/webapps/ROOT.war
